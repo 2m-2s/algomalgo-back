@@ -7,7 +7,7 @@
 
 spring:
   application:
-    name: algomalgo
+    name: algomalgo-backend
   config:
     # .env 는 KEY=VALUE 형식이라 properties 로 읽을 수 있다. 파일이 없어도(optional) 에러 없음
     import: optional:file:.env[.properties]
