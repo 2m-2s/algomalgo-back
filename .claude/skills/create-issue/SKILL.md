@@ -5,7 +5,7 @@ disable-model-invocation: true
 argument-hint: "[만들 이슈에 대한 설명]"
 ---
 
-저장소: `2m-2s/algomalgo_back`, 프로젝트: `algomalgo_back`. 인자(`$ARGUMENTS`)가 이슈로 만들 작업 설명이다.
+저장소: `2m-2s/algomalgo-backend`, 프로젝트: `algomalgo_back`. 인자(`$ARGUMENTS`)가 이슈로 만들 작업 설명이다.
 
 **이 스킬은 이슈와 브랜치만 만든다.** 사용자의 설명이 "고쳐줘", "추가해줘" 같은 작업 지시처럼 들려도 파일을 수정하거나 커밋하지 않는다. 그 내용을 이슈로 정리해 초안을 보여 주고 허락을 받은 뒤, 이슈와 브랜치를 만드는 것까지만 한다.
 ## 1. 초안 만들기 (아직 아무것도 생성하지 않는다)
@@ -23,10 +23,10 @@ argument-hint: "[만들 이슈에 대한 설명]"
 **이 스킬은 이슈와 브랜치만 만든다.** 사용자의 설명이 "고쳐줘", "추가해줘" 같은 작업 지시처럼 들려도 파일을 수정하거나 커밋하지 않는다. 그 내용을 이슈로 정리해 초안을 보여 주고 허락을 받은 뒤, 이슈와 브랜치를 만드는 것까지만 한다.
 ## 3. 생성 (허락 후)
 1. 본문을 임시 파일에 쓰고 만든다.
-   `gh issue create --repo 2m-2s/algomalgo_back --title "<제목>" --body-file <파일> --label "<라벨>" --assignee @me`
-2. 이슈 Type 지정: `gh api -X PATCH repos/2m-2s/algomalgo_back/issues/<번호> -f type=<Task|Feature|Bug>` (실패하면 건너뛰고 알린다)
+   `gh issue create --repo 2m-2s/algomalgo-backend --title "<제목>" --body-file <파일> --label "<라벨>" --assignee @me`
+2. 이슈 Type 지정: `gh api -X PATCH repos/2m-2s/algomalgo-backend/issues/<번호> -f type=<Task|Feature|Bug>` (실패하면 건너뛰고 알린다)
 3. 프로젝트에 넣고 Status 를 지정한다 (아래 "프로젝트 필드 지정"). 이어서 Priority, Effort 를 지정한다 (아래 "Priority, Effort 지정").
-4. 브랜치 만들기: 먼저 `git status` 로 커밋 안 한 변경이 없는지 확인한다. 변경이 있으면 브랜치는 만들지 않고 이유를 알린다. 깨끗하면 `gh issue develop <번호> --repo 2m-2s/algomalgo_back --name "<브랜치명>" --base develop --checkout` 으로 develop 에서 브랜치를 만들어 이슈에 연결하고 그 브랜치로 이동한다.
+4. 브랜치 만들기: 먼저 `git status` 로 커밋 안 한 변경이 없는지 확인한다. 변경이 있으면 브랜치는 만들지 않고 이유를 알린다. 깨끗하면 `gh issue develop <번호> --repo 2m-2s/algomalgo-backend --name "<브랜치명>" --base develop --checkout` 으로 develop 에서 브랜치를 만들어 이슈에 연결하고 그 브랜치로 이동한다.
 5. 이슈 번호, URL, 만든 브랜치 이름을 알려 준다.
 
 ## 프로젝트 필드 지정
@@ -41,7 +41,7 @@ argument-hint: "[만들 이슈에 대한 설명]"
 Priority, Effort 는 프로젝트 필드가 아니라 조직 `2m-2s` 의 Issue fields 라서 `gh project` 가 아니라 `gh api` 로 다룬다.
 - 필드 ID와 옵션 이름 읽기: `gh api /orgs/2m-2s/issue-fields` 결과에서 `name` 이 Priority, Effort 인 항목의 `id` 와 `options[].name` 을 쓴다.
 - 값 지정(기존 값을 지우지 않는 POST):
-  `echo '{"issue_field_values":[{"field_id":<Priority ID>,"value":"<옵션 이름>"},{"field_id":<Effort ID>,"value":"<옵션 이름>"}]}' | gh api --method POST /repos/2m-2s/algomalgo_back/issues/<번호>/issue-field-values --input -`
+  `echo '{"issue_field_values":[{"field_id":<Priority ID>,"value":"<옵션 이름>"},{"field_id":<Effort ID>,"value":"<옵션 이름>"}]}' | gh api --method POST /repos/2m-2s/algomalgo-backend/issues/<번호>/issue-field-values --input -`
 - 단일 선택 필드의 `value` 는 옵션 이름 문자열이고, 기존 옵션 이름과 정확히 같아야 한다.
 - 권한 오류(403, 404)가 나면 건너뛰지 말고 오류를 그대로 알린다.
 
