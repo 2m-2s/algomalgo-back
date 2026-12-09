@@ -51,5 +51,6 @@
 - 전체 기기 세션 종료와 개인 학습 데이터 삭제.
 
 ## 비고
+- 다른 기기 종료 API: [API-AUTH-008](../../apis/auth/API-AUTH-008.md)(`DELETE /api/auth/sessions/{managementId}`). 잘못된 ID 형식은 `INVALID_INPUT`, 없는·타인·만료·현재 세션 대상은 동일하게 `LOGIN_SESSION_NOT_FOUND`
 - 선택 세션의 Redis 잔여 데이터 정리: 폐기 확인 뒤 가능한 범위에서 즉시 정리하고 실패분을 재시도
 - 현재 기기 로그아웃 완료 화면: 비로그인 랜딩으로 이동하고 완료 메시지 표시
