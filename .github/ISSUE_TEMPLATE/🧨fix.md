@@ -1,5 +1,5 @@
 ---
-name: "\U0001F9E8 FIX"
+name: "\U0001F9E8 Fix"
 about: 버그 및 오류 수정에 대해 작성해주세요.
 title: "[FIX] "
 labels: "\U0001F41Bfix"
