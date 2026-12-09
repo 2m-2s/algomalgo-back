@@ -11,6 +11,7 @@
 - 요청 본문: JSON(UTF-8), `Content-Type: application/json`.
 - 필드·쿼리 파라미터 이름: camelCase (`solutionId`, `createdAt`). GitHub OAuth 콜백 파라미터만 GitHub 이름 그대로 (`error_description`).
 - 날짜 파라미터: `yyyy-MM-dd`. 틀리면 `INVALID_DATE_FORMAT`.
+- 활동 신호: 사용자가 직접 시작한 보호 조회·쓰기 요청만 `X-User-Activity: true` 헤더를 보낸다. 서버는 인증과 권한 검증을 통과한 요청에서만 이 헤더로 활성 이용 권한을 자동 획득·갱신한다. 자동 요청(폴링 등)은 헤더를 보내지 않는다. 이 헤더만으로 로그인, 접근 권한, 기기 전환을 승인하지 않는다.
 
 ### 예외 경로
 | 경로 | 다른 점 |
@@ -62,7 +63,7 @@
   - 도메인 코드: `docs/apis/<도메인>/error-codes.md` ↔ `domain/<도메인>/exception/<Domain>ErrorCode`
 - API 명세에는 그 API에서 나는 에러 코드 이름만 적는다. 아래 공통 코드는 API 명세에 적지 않아도 해당 API에서 발생한다.
   - 인증이 필요한 API: `UNAUTHORIZED`, `ACCOUNT_WITHDRAWN`
-  - 활성 이용 권한이 필요한 API: `CONCURRENT_SESSION` (기기 목록 조회와 현재·다른·전체 기기 로그아웃 API-AUTH-004·005·007·008은 제외)
+  - 활성 이용 권한이 필요한 API: `CONCURRENT_SESSION`, `ACTIVE_SESSION_REQUIRED` (기기 목록 조회, 현재·다른·전체 기기 로그아웃, 현재 기기로 전환 API-AUTH-004·005·007·008·010은 제외)
   - 상태를 바꾸는 API(GitHub Push 수신 제외): `INVALID_CSRF_TOKEN`
   - 모든 API: `SERVICE_UNAVAILABLE`, `INTERNAL_SERVER_ERROR`
   - 없는 경로·메서드: `API_NOT_FOUND`
@@ -76,7 +77,8 @@
 | `ACCOUNT_WITHDRAWN` | 403 | 탈퇴 처리된 계정입니다. | 탈퇴로 이용이 끝난 계정의 요청 |
 | `INVALID_CSRF_TOKEN` | 403 | 요청이 만료되었습니다. 페이지를 새로고침한 뒤 다시 시도해주세요. | 상태를 바꾸는 요청에 CSRF 토큰이 없거나 틀림 |
 | `API_NOT_FOUND` | 404 | 존재하지 않는 API입니다. | 없는 경로, 또는 경로는 있지만 지원하지 않는 메서드 |
-| `CONCURRENT_SESSION` | 409 | 다른 기기에서 사용 중입니다. | 활성 이용 권한이 필요한 기능을 다른 기기가 쓰고 있음 |
+| `CONCURRENT_SESSION` | 409 | 다른 기기에서 사용 중입니다. | 활성 이용 권한이 필요한 기능을 다른 기기가 쓰고 있음. 화면은 현재 기기로 전환할지 묻는다(API-AUTH-010). |
+| `ACTIVE_SESSION_REQUIRED` | 409 | 확정 필요 | 보호 기능의 자동 요청(`X-User-Activity` 없음)에 유효한 권한 소유자가 없음. 프론트는 다음 사용자 동작까지 그 요청을 멈춘다. |
 | `INTERNAL_SERVER_ERROR` | 500 | 일시적인 오류가 발생했습니다. 잠시 후 다시 시도해주세요. | 처리하지 못한 서버 예외 |
 | `SERVICE_UNAVAILABLE` | 503 | 일시적으로 서비스를 이용할 수 없습니다. 잠시 후 다시 시도해주세요. | Redis 등 내부 저장소 장애 |
 
