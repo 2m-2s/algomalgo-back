@@ -19,14 +19,15 @@
       "Bash(gh project view *)",
       "Bash(gh project field-list *)",
       "Bash(gh project item-add *)",
-      "Bash(gh project item-edit *)"
+      "Bash(gh project item-edit *)",
+      "Bash(gh api /orgs/2m-2s/issue-fields)",
+      "Bash(gh api orgs/2m-2s/issue-fields)"
     ],
     "ask": [
       "Bash(git push *)",
       "Bash(gh issue create *)",
       "Bash(gh pr create *)",
-      "Bash(gh pr edit *)",
-      "Bash(gh api *)"
+      "Bash(gh pr edit *)"
     ],
     "deny": [
       "Read(./.env)",
