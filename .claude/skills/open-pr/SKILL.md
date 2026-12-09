@@ -4,7 +4,7 @@ description: 현재 브랜치로 팀 컨벤션에 맞는 PR 초안을 만들고,
 disable-model-invocation: true
 ---
 
-저장소: `2m-2s/algomalgo_back`. PR 머지, 리뷰 승인은 절대 하지 않는다 (사람이 한다).
+저장소: `2m-2s/algomalgo-backend`. PR 머지, 리뷰 승인은 절대 하지 않는다 (사람이 한다).
 
 ## 1. 확인
 1. 현재 브랜치명이 `{타입}/#{번호}-…` 형식인지 확인해 타입과 이슈 번호를 뽑는다. `develop`·`main` 이거나 형식이 다르면 멈추고 알린다.
@@ -25,6 +25,6 @@ disable-model-invocation: true
 
 ## 4. 생성 (허락 후)
 1. `git push -u origin HEAD` (작업 브랜치만. `develop`·`main` 푸시와 `--force` 금지)
-2. `gh pr create --repo 2m-2s/algomalgo_back --base develop --title "<제목>" --body-file <파일>`
+2. `gh pr create --repo 2m-2s/algomalgo-backend --base develop --title "<제목>" --body-file <파일>`
 3. `gh pr edit <PR번호> --add-assignee @me --add-reviewer <아이디,아이디> --add-label "<라벨>"`
 4. PR URL 을 알려 주고, "팀원 전원 리뷰 후 마지막 리뷰어가 develop 에 머지"라고 상기시킨다.
