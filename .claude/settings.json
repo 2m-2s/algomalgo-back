@@ -9,7 +9,6 @@
       "Bash(git fetch *)",
       "Bash(git switch *)",
       "Bash(git add *)",
-      "Bash(git commit *)",
       "Bash(gh issue view *)",
       "Bash(gh issue list *)",
       "Bash(gh issue edit *)",
@@ -27,7 +26,8 @@
       "Bash(git push *)",
       "Bash(gh issue create *)",
       "Bash(gh pr create *)",
-      "Bash(gh pr edit *)"
+      "Bash(gh pr edit *)",
+      "Bash(git commit *)"
     ],
     "deny": [
       "Read(./.env)",
