@@ -21,6 +21,7 @@ GitHub에 Push한 알고리즘 풀이를 자동 분석해 문제·풀이·알고
 | 기능을 구현할 때 | 이슈에 적힌 기능 ID의 `docs/features/<도메인>/FUNC-<도메인>-<번호>.md` |
 | API를 구현할 때 (Controller·DTO·응답) | 이슈에 적힌 API ID의 `docs/apis/<도메인>/API-<도메인>-<번호>.md` + 공통 규약 `docs/apis/conventions.md` (응답 형식, 공통 에러 코드, 인증, 시간·ID 형식) |
 | API 명세에 적힌 에러 코드를 구현할 때 | 그 코드가 있는 `docs/apis/<도메인>/error-codes.md`. 어느 도메인 파일인지 모르면 코드 이름으로 `docs/apis/` 아래 `error-codes.md`들을 검색한다 |
+| 이슈나 PR을 만들 때 | `.agents/skills/create-issue/SKILL.md`, `.agents/skills/open-pr/SKILL.md` |
 - `docs/features/`, `docs/apis/` 폴더 전체는 읽지 않는다. 이슈에 적힌 ID의 파일과 필요한 도메인의 `error-codes.md`만 읽고, 파일이 없으면 추측하지 말고 묻는다. 폴더 이름은 ID의 도메인을 소문자로 쓴다. 예: `FUNC-AUTH-001` → `docs/features/auth/FUNC-AUTH-001.md`
 - 루트 패키지 `com._2m2s.algomalgo`, 도메인형 구조 `domain/<도메인>/...` + 공통 `global/`
 
